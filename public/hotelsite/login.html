@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Register</title>
+<style>
+  body { font-family: Tahoma, Arial; background: #222; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  .auth-box { background: #333; padding: 30px; border-radius: 12px; width: 320px; text-align: center; }
+  .auth-box input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 5px; border: none; padding:10px; }
+  .auth-box button { width: 100%; padding: 10px; margin-top: 10px; border: none; border-radius: 5px; background: #f5c16c; cursor: pointer; font-weight: bold; }
+  .auth-box button:hover { background: #e0b050; }
+  .auth-box p { margin-top: 15px; cursor: pointer; color: #f5c16c; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<section id="auth-section">
+  <div class="auth-box">
+    <h2 id="auth-title">Login</h2>
+    <form id="auth-form">
+      <input type="text" name="name" id="name-field" class="hidden" placeholder="Name">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Submit</button>
+    </form>
+    <p onclick="toggleAuth()">Switch to Register</p>
+  </div>
+</section>
+
+<script>
+let isLogin = true;
+
+function toggleAuth() {
+  const nameField = document.getElementById('name-field');
+  const authTitle = document.getElementById('auth-title');
+  isLogin = !isLogin;
+
+  if(isLogin){
+    nameField.classList.add('hidden');
+    authTitle.innerText = 'Login';
+  } else {
+    nameField.classList.remove('hidden');
+    authTitle.innerText = 'Register';
+  }
+}
+
+// dom loaded
+
+document.addEventListener('DOMContentLoaded', () => {
+  const authForm = document.getElementById('auth-form');
+
+  authForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    const url = isLogin
+      ? 'http://127.0.0.1:8000/api/login'
+      : 'http://127.0.0.1:8000/api/register';
+
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        body: formData
+      });
+
+      const result = await res.json();
+      console.log(result);
+
+      if (result.token) {
+        localStorage.setItem('token', result.token);
+
+        if (result.user && result.user.role) {
+          localStorage.setItem('role', result.user.role);
+        }
+
+        alert(isLogin ? 'Logged in successfully ✅' : 'Registered successfully ✅');
+
+        if (isLogin) {
+          if (result.user.role === 'admin') {
+            window.location.href = '../admin/index.html';
+          } else {
+            window.location.href = '../hotelsite/index.html';
+          }
+        } else {
+          toggleAuth();
+          this.reset();
+        }
+
+      } else {
+        alert(result.message || 'Error');
+      }
+
+    } catch (err) {
+      console.error('Server error', err);
+      alert('Server error');
+    }
+  });
+});
+
+
+</script>
+</body>
+</html>

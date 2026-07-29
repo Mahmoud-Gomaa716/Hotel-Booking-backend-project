@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Booking</title>
+<style> 
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial;}
+body{min-height:100vh;background:url('royal-maxim-palace-kempinski.jpg') no-repeat center/cover fixed; scroll-behavior: smooth; margin:0; padding: 0; height:100%;}
+body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:-1;}
+nav{background:rgba(0,0,0,.7);padding:15px 40px;display:flex;justify-content:space-between;align-items:center;color:#fff; position:fixed; top:0;left:0;width:100%;z-index:1000;}
+nav h2{color:#f5c16c;}
+nav ul{list-style:none;display:flex;gap:25px;}
+nav ul li a{color:inherit;text-decoration:none;}
+nav ul li a:hover{color:#f5c16c;}
+.container{max-width:1200px;margin:60px auto;color:#fff;  flex: 1; margin-top: 60px;}
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:40px;}
+.hotel-card{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border-radius:16px;overflow:hidden;cursor:pointer;transition:.3s;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:400px;}
+.hotel-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.2);}
+.hotel-card img{width:100%;height:200px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.2);}
+.hotel-card .info{padding:15px;width:100%;}
+.hotel-card h3{color:#f5c16c;margin-bottom:5px;}
+.hotel-card b, .hotel-card span{display:block;margin:5px 0;}
+.hotel-card button{margin-top:10px;padding:10px 14px;border:none;border-radius:6px;cursor:pointer;background:#2ecc71;color:#fff;font-weight:bold;transition:0.3s;}
+.hotel-card button:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(46,204,113,0.4);}
+.hidden{display:none!important;}
+#booking-section{min-height:calc(100vh - 120px);display:flex;justify-content:center;align-items:center;}
+.booking-card{width:450px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:18px;padding:30px;box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+.booking-card h3{text-align:center;margin-bottom:20px;color:#f5c16c;font-size:22px;}
+.booking-card form{display:flex;flex-direction:column;gap:12px;}
+.booking-card input{width:100%;padding:12px;border-radius:10px;border:none;outline:none;background: rgba(0,0,0,0.45);color:#fff;font-size:14px;}
+.booking-card input[readonly]{background: rgba(0,0,0,0.25);}
+.booking-card button{margin-top:10px;padding:12px;border-radius:12px;border:none;font-weight:bold;background:linear-gradient(135deg,#f5c16c,#e0a83f);color:#000;cursor:pointer;transition:0.3s;}
+.booking-card button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,193,108,0.4);}
+#reviews-section{min-height:calc(100vh - 120px);display:flex;justify-content:center;align-items:center;}
+.review-card{width:420px;background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border-radius:18px;padding:30px;box-shadow:0 15px 40px rgba(0,0,0,0.4);}
+.review-card h3{text-align:center;margin-bottom:20px;color:#f5c16c;font-size:22px;}
+.review-card form{display:flex;flex-direction:column;gap:15px;}
+.review-card input, .review-card textarea{width:100%;padding:12px 14px;border-radius:10px;border:none;outline:none;background: rgba(0,0,0,0.45);color:#fff;font-size:14px;}
+.review-card textarea{min-height:110px;resize:none;}
+.review-card input::placeholder, .review-card textarea::placeholder{color:#ccc;}
+.review-card button{margin-top:10px;padding:12px;border-radius:12px;border:none;font-size:15px;font-weight:bold;background:linear-gradient(135deg,#f5c16c,#e0a83f);color:#000;cursor:pointer;transition:0.3s;}
+.review-card button:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,193,108,0.4);}
+h2.hotels,h2.room{position:relative;z-index:1;text-align:center;font-size:36px;color:#f5c16c;margin:40px 0;font-weight:bold;text-shadow:2px 2px 8px rgba(0,0,0,0.6);letter-spacing:1px;transition:0.3s;}
+h2.hotels:hover,h2.room:hover { color: #e0a83f; transform: scale(1.05);}
+.hidden{display:none !important;}
+#profile-section{min-height:70vh;display:flex;justify-content:center;align-items:center;}
+.profile-container{width:360px;background:rgba(0,0,0,0.75);padding:25px;border-radius:16px;text-align:center;color:#fff;}
+.profile-container h2{color:#f5c16c;margin-bottom:15px;}
+.profile-img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #f5c16c;margin-bottom:15px;}
+.profile-container input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:none;outline:none;}
+.profile-container button{width:100%;padding:12px;background:#f5c16c;border:none;border-radius:10px;font-weight:bold;cursor:pointer;}.custom-file-upload { margin-bottom: 20px;}#profileForm button {margin-top: 10px;}#fileLabel {cursor: pointer; padding: 10px 15px; background: #f5c16c;border-radius:8px; display: inline-block; color: rgba(0,0,0,0.75); font-size: 17px; transition:all 0.3s ease; margin-bottom: 15px;}#fileLabel:hover {background: rgba(255, 191, 0, 0.85);}#fileName {display:inline-block; margin-left: 10px; color: #fff; vertical-align: middle;}
+.profile-container button:hover{background:#e0a83f;}
+#notification{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#2ecc71;color:#fff;padding:12px 25px;border-radius:10px;font-weight:bold;display:none;z-index:9999;}
+footer {position: relative;width: 100%;text-align: center;padding: 20px 0;background: #2b2b2b;color: #fff;z-index: 1;}
+.social-icons {margin-top: 10px;display: flex;justify-content: center;gap: 15px;}
+.social {display: flex;justify-content: center;align-items: center;width: 40px;height: 40px;
+border-radius: 50%;overflow: hidden;transition: transform 0.6s ease;}
+.price-field{position: relative;display: inline-block;}
+.price-field .currency{position: absolute;left: 10px;top: 50%;transform: translateY(-50%);font-weight: bold;color: #fff;}
+.price-field input{padding-left: 25px;}
+footer .social-icons a img {width: 30px;height: 30px;}
+footer .social-icons a:hover {transform: rotate(360deg);}
+footer p{color:#f5c16c;font-size:15px; }
+.profile-menu {position: relative;}
+.profile-icon {width: 42px;height: 42px;border-radius: 50%;background: rgba(255,255,255,0.15);border: 2px solid #f5c16c;display: flex;align-items: center;justify-content: center;cursor: pointer;transition: 0.3s;}
+.profile-icon:hover {background: rgba(255,255,255,0.25);transform: scale(1.05);}
+.profile-icon svg {width: 22px;height: 22px;fill: #f5c16c;}
+.profile-dropdown {position: absolute;top: 55px;right: 0;background: rgba(0,0,0,0.9);border-radius: 12px;min-width: 160px;padding: 10px 0;display: none;box-shadow: 0 10px 30px rgba(0,0,0,0.5);}
+.profile-dropdown a {display: block;padding: 10px 18px;color: #fff;text-decoration: none;transition: 0.3s;}
+.profile-dropdown a:hover {background: rgba(245,193,108,0.15);color: #f5c16c;}
+.main-nav{background:#2b2b2b;padding:15px 40px;display:flex;justify-content:space-between;
+align-items:center; color:#fff;}
+.main-nav h2{color:#f5c16c;}
+.nav-links{list-style:none;display:flex;align-items:center;gap:15px;}
+.profile-pill{display:flex;align-items:center;gap:12px;background:#3a3a3a;padding:8px 18px 8px 10px;border-radius:40px;cursor:pointer;transition:.3s;}
+.profile-pill:hover{background:#444;transform:scale(1.03);}
+.profile-pill img{width:40px;height:40px;border-radius:50%;border:3px solid #f5c16c;object-fit:cover}
+.profile-pill span{color:#f5c16c;font-weight:bold;font-size:16px}
+#about-section {min-height: 60vh;padding: 60px 20px;display: flex;flex-direction: column;align-items: center;}
+.about-title {font-size: 36px;color: #f5c16c;margin-bottom: 30px;text-shadow: 2px 2px 8px rgba(0,0,0,0.6);}
+.about-card {max-width: 800px;background: rgba(255,255,255,0.15);backdrop-filter: blur(10px);padding: 30px;border-radius: 18px;line-height: 1.8; box-shadow: 0 15px 40px rgba(0,0,0,0.4);}
+.about-card p {margin-bottom: 15px;font-size: 16px;}
+#contact-section {min-height: 50vh;padding: 60px 20px;display: flex;flex-direction: column;align-items: center;margin-bottom: 80px;}
+.contact-title {font-size: 36px;color: #f5c16c;margin-bottom: 30px;}
+.contact-card {max-width: 800px;text-align: center;width: 100%;background: rgba(255,255,255,0.15);backdrop-filter: blur(10px);padding: 30px;border-radius: 18px;box-shadow: 0 15px 40px rgba(0,0,0,0.4);}
+.contact-card p {margin-bottom: 15px;display:flex;justify-content: center; font-size: 16px;}
+.contact-card p a{display: flex;align-items: center; text-align: left;  gap: 12px; font-size: 16px;}
+.contact-card a {color: #f5c16c;text-decoration: none;font-weight: bold;}
+.contact-card a img{width: 28px;height: 28px;flex-shrink: 0;min-width: 28px;display: inline-block;   object-fit: contain;}
+.contact-card a:hover {color: #e0a83f;transform: translateX(5px);transition: 0.3s}
+</style>
+</head>
+<body>
+<div id="notification"></div>
+<nav class="main-nav">
+  <h2>Hotel Booking</h2>
+
+  <ul id="nav-items" class="nav-links">
+    <li>
+      <a href="#" id="hotels-link" class="nav-btn yellow">Hotels</a>
+    </li>
+    <li>
+      <a href="#" id="reviews-link" class="nav-btn yellow">Reviews</a>
+    </li>
+
+    <!-- Profile -->
+    <li class="profile-pill" id="profile-link">
+      <img src="https://via.placeholder.com/40" id="navProfileImg" alt="img">
+      <span>Profile</span>
+    </li>
+
+    <!-- Logout -->
+    <li>
+      <button type="button" class="nav-btn logout-btn" onclick="logout()">Logout</button>
+    </li>
+  </ul>
+</nav>
+
+<div class="container">
+  <!-- Hotels -->
+  <section id="hotels-section" class="hotels">
+    <h2 class="hotels">Hotels</h2>
+  </section>
+  <!-- Rooms -->
+  <section id="rooms-section" class="hidden">
+    <h2 class="room">Rooms</h2>
+    <div class="hotels" id="rooms-container"></div>
+  </section>
+  <!-- Booking -->
+  <section id="booking-section" class="hidden">
+    <div class="booking-card">
+      <h3>Book Room</h3>
+      <form id="booking-form">
+        <input type="hidden" name="room_id">
+        <input type="text" name="email" placeholder="Your Email" required>
+        <input type="number" name="guests" placeholder="Number of Guests" min="1" required>
+        <input type="number" name="nights" placeholder="Number of Nights" min="1" required>
+        <div class="price-field">
+          <span class="currency">$</span>
+          <input type="text" name="price" placeholder="price" id="price" readonly>
+        </div>
+        <input type="text" name="card_number" placeholder="Card Number" required>
+        <input type="text" name="expiry" placeholder="Expiry MM/YY" required>
+        <input type="text" name="cvv" placeholder="CVV" required>
+        <button type="submit">Book Now</button>
+      </form>
+    </div>
+  </section>
+  <!-- About Us -->
+<section id="about-section">
+  <h2 class="about-title">About Us</h2>
+
+  <div class="about-card">
+    <p>
+      We are a professional hotel booking platform with more than
+      <strong>10 years of experience</strong> in the hospitality industry.
+    </p>
+
+    <p>
+      Our platform allows users to explore hotels, view available rooms,
+      compare prices, and book securely with ease and confidence.
+    </p>
+
+    <p>
+      We focus on providing a smooth and reliable booking experience by
+      working closely with trusted hotels and accommodation partners.
+    </p>
+
+    <p>
+      Whether you are planning a vacation or a business trip, our goal is
+      to make your hotel booking fast, simple, and stress-free.
+    </p>
+  </div>
+</section>
+<!-- Contact Us -->
+<section id="contact-section">
+  <h2 class="contact-title">Contact With Us</h2>
+  <div class="contact-card">
+    <p>
+      <a href="#">
+        <img src="pngimg.com - email_PNG11.png" alt="LinkedIn">
+        mahmoudgomaaa10@gmail.com
+      </a>
+    </p>
+    <p>
+      <a href="https://wa.me/201014959726" target="_blank">
+        <img src="whatsapp.png" alt="WhatsApp">
+        +20 101 495 9726
+      </a>
+    </p>
+    <p>
+      <a href="https://www.instagram.com/mahmoudgomaa99" target="_blank">
+        <img src="insta.png" alt="Instagram">
+        @mahmoudgomaa99
+      </a>
+    </p>
+    <p>
+      <a href="https://www.linkedin.com/in/mahmoud-gom3a/" target="_blank">
+        <img src="linked.png" alt="LinkedIn">
+        Mahmoud Gomaa
+      </a>
+    </p>
+  </div>
+</section>
+  <!-- Reviews -->
+  <section id="reviews-section" class="hidden">
+    <div class="review-card">
+      <h3>Add Review</h3>
+      <form id="review-form">
+        <input type="number" name="hotel_id" placeholder="Hotel ID" required>
+        <input type="number" name="rating" min="1" max="5" placeholder="Rating" required>
+        <textarea name="comment" placeholder="Write your review..."></textarea>
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+  </section>
+  <!-- Profile Section -->
+  <section id="profile-section" class="hidden">
+    <div class="profile-container">
+      <h2 class="profile-title">My Profile</h2>
+      <img id="profileImage" class="profile-img" src="https://via.placeholder.com/120" alt="ProfileAvatar">
+      <form id="profileForm" class="profile-form">
+        <input type="text" id="name" name="name" placeholder="Name" required>
+        <input type="email" id="email" name="email" placeholder="Email" required>
+        <input type="password" id="password" name="password" placeholder="New Password">
+        <div class="custom-file-upload">
+          <input type="file" id="image" name="image" accept="image/*" style="display:none">
+          <label for="image" id="fileLabel">upload image</label>
+          <span id="fileName">No file chosen</span>
+        </div>
+        <button type="submit">Update Profile</button>
+      </form>
+      <p id="profile-msg" class="profile-msg"></p>
+    </div>
+  </section>
+
+</div>
+<footer>
+  <p>&copy; 2026 Designed by Mahmoud Gomaa. All rights reserved.</p>
+  <div class="social-icons">
+   <a href="https://www.instagram.com/mahmoudgomaa99" target="_blank" class="social"><img src="insta.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/mahmoud-gom3a/" target="_blank" class="social"><img src="linked.png" alt="LinkedIn"></a>
+    <a href="https://wa.me/201014959726" target="_blank" class="social"><img src="whatsapp.png" alt="WhatsApp"></a>
+  </div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const API_BASE = 'http://127.0.0.1:8000/api';
+  const token = localStorage.getItem('token');
+  const navUl = document.getElementById('nav-items');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const imageInput = document.getElementById('image');
+  const fileNameSpan = document.getElementById('fileName');
+  let profileIcon, dropdown;
+  // Logout
+  function logout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    location.href = './login.html';
+  }
+  function showNotification(msg, type='success') {
+    const n = document.getElementById('notification');
+    n.textContent = msg;
+    n.style.background = type==='success' ? '#2ecc71' : '#e74c3c';
+    n.style.display = 'block';
+    setTimeout(() => n.style.display='none', 3000);
+  }
+  // Show section
+ function showSection(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  const about = document.getElementById('about-section');
+  const contact = document.getElementById('contact-section');
+  if (id === 'hotels-section') {
+    about.classList.remove('hidden');
+    contact.classList.remove('hidden');
+  } else {
+    about.classList.add('hidden');
+    contact.classList.add('hidden');
+  }
+}
+  // Reset Booking form
+  function resetBookingForm() {
+    const form = document.getElementById('booking-form');
+    if(form){
+      form.reset();
+      if(form.room_id) form.room_id.value = '';
+      if(form.price) form.price.value = '';
+    }
+  }
+  // Open Booking
+  function openBooking(roomId, price) {
+    if(!token){ alert('You need to login first!'); location.href='login.html'; return; }
+    resetBookingForm();
+    showSection('booking-section');
+    const form = document.getElementById('booking-form');
+    form.room_id.value = roomId;
+    form.price.value = price;
+  }
+  // Render Nav
+  function renderNav() {
+    navUl.innerHTML = '';
+    if(token){
+      navUl.innerHTML = `
+        <li><a href="#" id="hotels-link">Hotels</a></li>
+        <li><a href="#" id="reviews-link">Reviews</a></li>
+        <li class="profile-menu">
+          <div class="profile-icon" id="profileIcon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.4c-3.3 0-9.8 1.7-9.8 5v2.4h19.6v-2.4c0-3.3-6.5-5-9.8-5z"/>
+            </svg>
+          </div>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="#" id="profile-link">My Profile</a>
+            <a href="#" id="logout-item">Logout</a>
+          </div>
+        </li>
+      `;
+      profileIcon = document.getElementById('profileIcon');
+      dropdown = document.getElementById('profileDropdown');
+      profileIcon.addEventListener('click', () => {
+        dropdown.style.display = dropdown.style.display==='block' ? 'none' : 'block';
+      });
+
+      document.addEventListener('click', (e)=>{
+        if(!profileIcon.contains(e.target) && !dropdown.contains(e.target)){
+          dropdown.style.display='none';
+        }
+      });
+      document.getElementById('logout-item').onclick = logout;
+    } else {
+      navUl.innerHTML = `
+        <li><a href="login.html">Login</a></li>
+        <li><a href="login.html">Register</a></li>
+      `;
+    }
+  }
+
+  renderNav();
+  // Load Hotels
+  async function loadHotels() {
+    const container = document.getElementById('hotels-section');
+    container.innerHTML='Loading...';
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/hotels`);
+      const data = await res.json();
+      container.innerHTML='';
+      data.data.forEach(hotel => {
+        const card = document.createElement('div');
+        card.className='hotel-card';
+        card.innerHTML=`
+          <img src="${hotel.image ? API_BASE.replace('/api','')+'/storage/'+hotel.image : 'https://via.placeholder.com/400x200'}">
+          <div class="info">
+            <h3>${hotel.name} (${hotel.address})</h3>
+            <b>$${hotel.price_for_night} / night</b><br>
+            <b>Hotel ID : ${hotel.id}</b>
+          </div>
+        `;
+        card.addEventListener('click', () => loadRooms(hotel.id));
+        container.appendChild(card);
+      });
+    } catch(e){ container.innerHTML='Error loading hotels'; console.error(e); }
+  }
+  // Load Rooms
+  async function loadRooms(hotelId) {
+    showSection('rooms-section');
+    const container = document.getElementById('rooms-container');
+    container.innerHTML='Loading...';
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/hotels/${hotelId}/rooms`);
+      const data = await res.json();
+      const rooms = data.data ?? data;
+      if(!rooms.length){ container.innerHTML='<p>No rooms available</p>'; return; }
+      container.innerHTML='';
+      rooms.forEach(room => {
+        const card = document.createElement('div');
+        card.className='hotel-card';
+        card.innerHTML=`
+          <img src="${room.image ? API_BASE.replace('/api','')+'/storage/'+room.image : 'https://via.placeholder.com/400x200'}">
+          <div class="info">
+            <h3>Room Number: ${room.id}</h3>
+            <b>Price: ${parseFloat(room.price_per_night).toFixed(2)} $ / night</b>
+            <p>Description: ${room.description || 'No description'}</p>
+            <p>Number Guests: ${room.number_guests || 'N/A'}</p>
+            <button type="button" class="book-btn">Book</button>
+          </div>
+        `;
+        card.querySelector('.book-btn').addEventListener('click', () => openBooking(room.id, room.price_per_night));
+        container.appendChild(card);
+      });
+    } catch(e){ container.innerHTML='Error loading rooms'; console.error(e); }
+  }
+  // Event delegation for nav links
+  document.addEventListener('click', e => {
+    if(e.target.id==='hotels-link'){ e.preventDefault(); loadHotels(); showSection('hotels-section'); }
+    if(e.target.id==='reviews-link'){ e.preventDefault(); showSection('reviews-section'); }
+    if(e.target.id==='profile-link'){ e.preventDefault(); loadProfile(); showSection('profile-section'); }
+  });
+  // Booking Form
+  document.getElementById('booking-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!token){ alert('You need to login first!'); location.href='login.html'; return; }
+    const formData = new FormData(this);
+    const room_id = formData.get('room_id');
+    const guests = formData.get('guests');
+    const nights = formData.get('nights');
+    const email = formData.get('email');
+    const card_number = formData.get('card_number');
+    const expiry = formData.get('expiry');
+    const cvv = formData.get('cvv');
+    const price = parseFloat(formData.get('price'));
+    const total_price = guests * nights * price;
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/bookings`, {
+        method:'POST',
+        headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({room_id, guests, nights, email, card_number, expiry, cvv, total_price})
+      });
+      const data = await res.json();
+      if(res.ok){
+        showNotification(`Your booking will be confirmed in a few moments ✅ Total: $${total_price}`);
+        this.reset();
+        showSection('hotels-section');
+        loadHotels();
+      } else { alert(data.message || 'Booking failed'); }
+    } catch(err){ console.error(err); alert('Booking failed'); }
+  });
+  // Profile
+  async function loadProfile() {
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/profile`, { headers:{Authorization:'Bearer '+token, Accept:'application/json'} });
+      const data = await res.json();
+      nameInput.value = data.name || '';
+      emailInput.value = data.email || '';
+      if(data.image) document.getElementById('profileImage').src = `${API_BASE.replace('/api','')}/storage/${data.image}`;
+    } catch(err){ console.error(err); }
+  }
+  document.getElementById('profileForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!token){ alert('You need to login first!'); location.href='login.html'; return; }
+    const formData = new FormData();
+    formData.append('name', nameInput.value);
+    formData.append('email', emailInput.value);
+    if(passwordInput.value) formData.append('password', passwordInput.value);
+    if(imageInput.files.length>0) formData.append('image', imageInput.files[0]);
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/profile/update`, { method:'POST', headers:{Authorization:'Bearer '+token}, body:formData });
+      const data = await res.json();
+      if(data.message){
+        showNotification('Profile updated ✅','success');
+        if(data.image) document.getElementById('profileImage').src = `${API_BASE.replace('/api','')}/storage/${data.image}`;
+      }
+    } catch(err){ showNotification('Profile update failed','error'); }
+  });
+  imageInput.addEventListener('change', () => {
+    fileNameSpan.textContent = imageInput.files.length > 0 ? imageInput.files[0].name : "Upload Image";
+  });
+  // Review Form
+  document.getElementById('review-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if(!token){ alert('You need to login first!'); location.href='login.html'; return; }
+    const formData = new FormData(this);
+    const reviewData = { hotel_id:formData.get('hotel_id'), rating:formData.get('rating'), comment:formData.get('comment') };
+    try{
+      const res = await fetch(`http://127.0.0.1:8000/api/reviews`, { method:'POST', headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(reviewData) });
+      const data = await res.json();
+      if(res.ok){
+        showNotification('Review submitted ✅');
+        this.reset();
+        showSection('reviews-section');
+      } else alert(data.message || 'Failed to submit review');
+    } catch(err){ console.error(err); alert('Failed to submit review'); }
+  });
+  loadHotels();
+  showSection('hotels-section');
+});
+</script>
+</body>
+</html>

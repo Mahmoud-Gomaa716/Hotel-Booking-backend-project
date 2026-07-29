@@ -1,0 +1,413 @@
+/* ستايل الصفحة بالكامل */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+  
+    height: 100vh;
+    margin: 0;
+}
+
+.buttons button {
+  padding: 15px 30px;
+  margin: 10px;
+  border: none;
+  background: #2c3e50;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 10;
+}
+
+.overlay.show {
+  display: block;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: #fff;
+  width: 350px;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  display: none;
+  z-index: 20;
+  transition: 0.3s;
+}
+
+.modal.show {
+  display: block;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Close */
+.close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* Inputs */
+.modal input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* Modal Button */
+.modal button {
+  width: 100%;
+  padding: 12px;
+  background: #27ae60;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-transition: all 0.3s ease;
+  -moz-transition: all 0.3s ease;
+  -ms-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+}
+.modal button:hover {
+  background: #1dc663;
+}
+
+
+header {
+    background: #2C3E50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #2c3e50;
+    padding: 15px 30px;
+}
+
+.nav-left button {
+    margin-right: 10px;
+}
+
+/* Right buttons */
+.nav-right button {
+    margin-left: 10px;
+    background: #27ae60;
+}
+
+
+
+
+/* All navbar buttons */
+.navbar button {
+    padding: 10px 18px;
+    border: none;
+    background: #34495e;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.navbar button:hover {
+    background: #1abc9c;
+}
+
+main {
+    padding: 20px;
+}
+
+/* Section container */
+.section {
+    display: none; /* كل section مخفي افتراضيًا */
+    padding: 20px;
+}
+
+/* Cards for each review */
+
+
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    margin-bottom: 10px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  margin: 0 auto;
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+form input, form textarea, form button {
+  margin-bottom: 15px;
+  padding: 10px;
+  border: 1px solid #bdc3c7;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+form button {
+  background-color: #1abc9c;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background-color: #16a085;
+}
+
+/* ==========================
+   Modals
+========================== */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 999;
+}
+
+.overlay.show {
+  display: block;
+}
+
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 6px;
+  width: 90%;
+  max-width: 400px;
+  z-index: 1000;
+  display: none;
+}
+
+.modal.show {
+  display: block;
+}
+
+.modal h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ==========================
+   Alerts
+========================== */
+#login-alert {
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* ==========================
+   Links
+========================== */
+a {
+  color: #1abc9c;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.auth-container {
+  max-width: 400px;
+  margin: 50px auto; /* يوسّط الحاوية في الصفحة */
+  padding: 20px;
+  background-color: #ecf0f1;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: center; /* النصوص داخل الحاوية تكون في الوسط */
+}
+
+.auth-title {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color: #2c3e50;
+}
+
+.auth-subtitle {
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #555;
+}
+
+.auth-subtitle a {
+  color: #1abc9c;
+  text-decoration: none;
+}
+
+.auth-subtitle a:hover {
+  text-decoration: underline;
+}
+#login-form input,
+#login-form button {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+}
+
+#login-form button {
+  background-color: #1abc9c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#login-form button:hover {
+  background-color: #16a085;
+}
+.hotels-container {
+  display: flex;
+  flex-wrap: wrap;   /* لو الكروت ماكفتش بالعرض ينزلوا للسطر التاني */
+  gap: 20px;         /* مسافة بين كل كارت */
+  justify-content: flex-start;
+  padding: 10px;
+}
+
+.hotel-card,
+.add-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+ width: 350px; /* الكارت */
+  padding: 20px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+}
+
+.hotel-card img,
+.add-card img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.hotel-card .fields,
+.add-card form.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;           
+  width: 100%;
+}
+
+.hotel-card .actions,
+.add-card form.fields button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+.hotel-card .actions button:hover,
+.add-card form.fields button:hover {
+  background-color: #27ae60;
+}
+
+/* زرار الحذف */
+.hotel-card .danger {
+  background: #e74c3c;
+}
+
+.hotel-card .danger:hover {
+  background: #c0392b;
+}
+#add-hotel-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+
+.add-card form {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* يوسّط كل العناصر */
+  gap: 12px;           /* مسافة بين الانبتس والزرار */
+  width: 100%;
+  box-sizing: border-box;
+}
+.add-card h3 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+
+.add-card input,
+.add-card input[type="file"],
+.add-card button {
+  width: 90%;           /* أقل من 100% عشان يكون في padding داخلي */
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.add-card button {
+  background-color: #2ecc71;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s;
+}
+
+.add-card button:hover {
+  background-color: #27ae60;
+}
+#add-hotel-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}

@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family: Arial, Tahoma;background:#111;color:#fff;margin:0;}
+header{padding:15px;text-align:center;background:#000;}
+nav{display:flex;justify-content:center; flex-wrap: wrap; gap:10px;padding:10px;background:#222;}
+nav button{padding:8px 14px;background:#f5c16c;border:none;border-radius:6px;cursor:pointer;
+font-weight:bold;}
+.section{ padding:20px; }
+.hotels-container,
+.rooms-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:15px; margin-top: 20px;}
+.hotel-card,
+.room-card{background:rgba(255,255,255,0.08);border-radius:14px;padding:15px;}
+.card {background: #fff;border-radius: 10px;padding: 15px;box-shadow: 0 4px 10px rgba(0,0,0,0.08);}
+.card img {width: 100%;height: 160px;object-fit: cover;border-radius: 8px;}
+.hotel-card img,
+.room-card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+.hotel-card input,
+.room-card input,
+.room-card textarea{width:100%;padding:8px;margin:5px 0;border-radius:6px;border:none;}
+.room-card textarea{resize:none;height:70px;}
+.add-hotel-container{padding: 20px;border-radius: 10px;max-width: 500px;margin: 20px auto;background: #fff;box-shadow: 0 10px 25px rgba(0,0,0,0.1);text-align: center;}
+.add-hotel-container h2{ margin-bottom: 15px;}
+.add-hotel-container form{display: flex;flex-direction: column; border-radius: 10px;  gap:10px}
+.add-hotel-container input,
+.add-hotel-container textarea{padding: 10px;border-radius: 6px;border: 1px solid #ddd;}
+.add-hotel-container button{padding: 10px;border: none;border-radius: 8px;background: #4f46e5;
+color: white;font-weight: bold;cursor: pointer;}
+.add-hotel-container button:hover{background: #4338ca;}
+.actions{display:flex;gap:10px;margin-top:10px;}
+.actions button{flex:1;padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;}
+.update-btn{background:#3498db;color:#fff;}
+.delete-btn{background:#e74c3c;color:#fff;}
+.save-btn{background:#2ecc71;color:#000;}
+.cancel-btn{background:#aaa;color:#000;}
+.manage-btn{background:#9b59b6;color:#fff;}
+.hidden{display:none;}
+.reviews-table{width:100%; border-collapse:collapse;
+background:rgba(255,255,255,0.08); margin-top:20px;border-radius:12px;overflow:hidden;}
+.reviews-table th,
+.reviews-table td{padding:10px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.1); font-size:14px;}
+.table-wrapper {width: 100%;overflow-x: auto;}
+.reviews-table th{background:#222;color:#f5c16c;}
+.reviews-table tr:hover{ background:rgba(255,255,255,0.05);}
+.bookings-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;font-size:14px;}
+.bookings-table th,
+.bookings-table td{padding:12px 15px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.1);}
+.bookings-table th{background:#222; color:#f5c16c;text-transform: uppercase;font-weight: bold;}
+.bookings-table tr:hover{ background:rgba(255,255,255,0.05);}
+.booking-status{padding:4px 10px;border-radius:6px;font-weight:bold;font-size:13px;text-align:center;}
+.status-pending{background:#f39c12; color:#fff;}
+.status-approved{background:#2ecc71; color:#000;}
+.status-rejected{background:#e74c3c; color:#fff;}
+.actions-btn{padding:6px 12px;border:none;border-radius:6px;cursor:pointer;font-weight:bold;font-size:13px;margin-right:5px;}
+.approve-btn{background:#2ecc71; color:#000; padding: 6px 12px;}
+.reject-btn{background:#e74c3c; color:#fff; padding: 6px 12px;}
+.approve-btn:hover{background:#27ae60;}
+.reject-btn:hover{background:#c0392b;}
+.profile-card{max-width:400px;margin: 0 auto 50px;padding:30px;background: rgba(255,255,255,0.08);border-radius:16px;text-align:center;display:flex;flex-direction:column;gap:15px;}
+.profile-card img{width:150px;height:150px;border-radius:50%;object-fit:cover;margin:0 auto 20px; border:3px solid #f5c16c;}
+.profile-card form{display:flex;flex-direction:column;gap:12px;text-align:left;}
+.profile-card label{font-weight:bold;font-size:14px;color:#f5c16c;}
+.profile-card input{padding:10px 12px;border-radius:8px;border:none;outline:none;font-size:14px;background:rgba(255,255,255,0.1);color:#fff;}
+.profile-card input::placeholder{color:rgba(255,255,255,0.6);}
+.profile-card .save-btn{background:#2ecc71;color:#000;font-weight:bold;border:none;border-radius:8px;padding:12px;cursor:pointer;margin-top:10px;transition:0.2s;}
+#profile-section h2{text-align:center;margin-bottom:20px;}
+#rooms-section h2{margin:20px 0;}
+#reviews-section h2{margin-bottom:20px;}
+#bookings-section h2{margin-bottom:20px;}
+.profile-card .save-btn:hover{background:#27ae60;}
+.add-room-container{display:flex;justify-content:center;padding: 20px;border-radius: 10px;max-width: 500px;margin: 20px auto;}
+#add-room-form{background: rgba(255,255,255,0.08);border-radius: 12px;display: flex;flex-direction: column;gap: 10px;box-shadow: 0 0 15px rgba(255,255,255,0.05);}
+#add-room-form h3{text-align:center;margin-bottom:10px;color:#f5c16c;}
+#add-room-form input,
+#add-room-form textarea{width:100%;padding:10px;border:none;border-radius:8px;background: rgba(255,255,255,0.1);color:#fff;}
+#add-room-form textarea{resize:none;height:70px;}
+#add-room-form input::placeholder,
+#add-room-form textarea::placeholder{ color: rgba(255,255,255,0.6);}
+#add-room-form button{padding:12px;border:none;border-radius:8px;background:#2ecc71;color:#000;font-weight:bold;cursor:pointer;transition: 0.3s;}
+#add-room-form button:hover{background:#27ae60;}
+#add-room-form{background:rgba(255,255,255,0.08); padding:20px; border-radius:12px; width:400px; display:flex; flex-direction:column; gap:10px;}
+#add-hotel-form button{padding:10px; border:none; border-radius:8px; background:#2ecc71; color:#000; font-weight:bold; cursor:pointer;}
+.success-message {background-color: #4CAF50;color: white;padding: 10px;border-radius: 5px;
+position: fixed;top: 20px;right: 20px;z-index: 1000;font-size: 16px;}
+.error-message {background-color: #f44336;color: white;padding: 10px;border-radius: 5px;
+position: fixed;top: 20px;right: 20px;z-index: 1000;font-size: 16px;}
+.admin-nav{display:flex;align-items:center;padding:12px 20px;background:#222;gap:10px;}
+.nav-left,
+.nav-center,
+.nav-right{flex:1;display:flex;align-items:center;}
+.nav-left{justify-content:flex-start;}
+.nav-center{justify-content:center;gap:10px;}
+.nav-right{justify-content:flex-end;gap:10px;}
+.admin-title{font-size:18px;font-weight:bold;color:#f5c16c;}
+.admin-nav button{padding:8px 14px;background:#f5c16c;border:none;border-radius:8px;cursor:pointer;
+font-weight:bold;transition:0.2s;}
+.admin-nav button:hover{transform:translateY(-1px);background:#ffd27d;}
+.logout-btn{background:#e74c3c !important;color:#fff;}
+.logout-btn:hover{background:#c0392b !important;}
+.profile-nav{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);padding:6px 12px;border-radius:20px;cursor:pointer;transition:0.2s;}
+.profile-nav:hover{background:rgba(255,255,255,0.2);}
+.profile-nav img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #f5c16c;}
+.profile-nav span{font-weight:bold;color:#f5c16c;}
+@media (max-width: 768px) {
+  nav {flex-direction: column;  align-items: stretch;}
+  nav button { width: 100%;}
+  .section { padding: 10px;}
+  .table-wrapper {overflow-x: scroll; }
+  .table-wrapper table { min-width: 900px;}
+  .admin-nav{flex-direction:column;align-items:stretch;}
+  .nav-left,
+  .nav-center,
+  .nav-right{justify-content:center;flex-wrap:wrap;}
+  .admin-nav button{width:100%;}
+}
+@media (max-width: 480px) {
+   header h1 { font-size: 18px;}
+   .bookings-table th,
+   .bookings-table td {font-size: 12px;padding: 8px;}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hotel Booking Admin Dashboard</h1>
+</header>
+<nav class="admin-nav">
+  <!-- Left -->
+  <div class="nav-left">
+    <span class="admin-title">Admin Panel</span>
+  </div>
+  <!-- Center -->
+  <div class="nav-center">
+    <button type="button" onclick="showHotels()">Hotels</button>
+    <button type="button" onclick="showReviews()">Reviews</button>
+    <button type="button" onclick="showBookings()">Bookings</button>
+  </div>
+  <!-- Right -->
+  <div class="nav-right">
+    <button type="button" onclick="toggleAddHotel()">➕ Add Hotel</button>
+    <button type="button" onclick="toggleAddRoom()">➕ Add Room</button>
+  <div class="profile-nav" onclick="showProfile()">
+  <img id="navProfileImg" src="https://via.placeholder.com/40" alt="img">
+  <span>Profile</span>
+</div>
+    <button class="logout-btn" type="button" onclick="logout()">Logout</button>
+  </div>
+</nav>
+<!-- HOTELS -->
+<section class="section" id="hotels-section">
+    <div class="add-hotel-container hidden" id="add-hotel-container">
+      <h2>Add New Hotel</h2>
+      <form id="add-hotel-form" enctype="multipart/form-data">
+         <input type="text" name="name" placeholder="Hotel Name" required>
+         <input type="text" name="address" placeholder="Address" required>
+         <input type="number" name="price_for_night" placeholder="Price per night" required>
+         <input type="file" name="image" accept="image/*" required>
+         <button type="submit">Add Hotel</button>
+  </form>
+</div>
+  <div class="hotels-container" id="adminHotelsContainer"></div>
+</section>
+<!-- ROOMS -->
+<section class="section hidden" id="rooms-section">
+  <button type="button" onclick="showHotels()">⬅ Back to Hotels</button>
+  <h2>Rooms</h2>
+  <div class="add-room-container hidden" id="add-room-container">
+      <form id="add-room-form">
+         <input type="number" name="price_per_night" placeholder="Price per Night" required>
+         <input type="number" name="number_guests" placeholder="Number Guests" required>
+         <textarea name="description" placeholder="Description"></textarea>
+         <input type="file" name="image" accept="image/*" required>
+         <button type="submit">Add Room</button>
+      </form>
+  </div>
+  <div class="rooms-container" id="roomsContainer"></div>
+</section>
+<!-- REVIEWS -->
+<section class="section hidden" id="reviews-section">
+  <h2>Reviews</h2>
+  <table class="reviews-table">
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Hotel</th>
+        <th>Rating</th>
+        <th>Comment</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody id="reviewsTableBody"></tbody>
+  </table>
+</section>
+<!-- bookings -->
+<section class="section hidden" id="bookings-section">
+  <h2>Bookings</h2>
+ <div class="table-wrapper">
+    <table class="bookings-table">
+  <thead>
+    <tr>
+      <th>User ID</th>
+      <th>Room ID</th>
+      <th>Guests of Room</th>
+      <th>Nights</th>
+      <th>Price</th>
+      <th>Email</th>
+      <th>Card Number</th>
+      <th>Expiry</th>
+      <th>CVV</th>
+      <th>Status</th>
+      <th>Created at</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody id="bookingsTableBody">
+  </tbody>
+</table>
+ </div>
+</section>
+<section class="section hidden" id="profile-section">
+  <h2>My Profile</h2>
+  <div class="profile-card">
+    <img id="profileImage" src="https://via.placeholder.com/150" alt="profileAvatar">
+    <form id="profileForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="your@email.com" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="New Password">
+      <label for="image">Profile Image</label>
+      <input type="file" id="image">
+      <button type="submit" class="save-btn">Save Changes</button>
+    </form>
+  </div>
+</section>
+<script>
+const API = "http://127.0.0.1:8000/api";
+const token = localStorage.getItem("token");
+if(!token) location.href="login.html";
+let currentHotelId = null;
+function hideForms() {
+  document.getElementById("add-hotel-container")?.classList.add("hidden");
+  document.getElementById("add-room-container")?.classList.add("hidden");
+}
+function showHotels() {
+  hideAllSections(); hideForms();
+  document.getElementById("hotels-section").classList.remove("hidden");
+  loadHotels();
+}
+function showBookings(){
+  hideAllSections();
+  hideForms();
+  document.getElementById("bookings-section").classList.remove("hidden");
+  loadBookings();
+}
+function showReviews(){
+  hideAllSections();
+  hideForms();
+  document.getElementById("reviews-section").classList.remove("hidden");
+  loadReviews();
+}
+function showRooms() {
+  hideAllSections(); hideForms();
+  document.getElementById("rooms-section").classList.remove("hidden");
+}
+function toggleAddHotel() {
+  showHotels();
+  document.getElementById("add-hotel-container").classList.remove("hidden");
+}
+function hideAllSections(){
+  document.querySelectorAll(".section").forEach(section=>{
+    section.classList.add("hidden");
+  });
+}
+function toggleAddRoom() {
+  if (!currentHotelId) {
+    alert("Please select hotel first");
+    return;
+  }
+  showRooms();
+  document.getElementById("add-room-container").classList.remove("hidden");
+}
+// load hotels
+async function loadHotels() {
+  const container = document.getElementById("adminHotelsContainer");
+  container.innerHTML = "Loading...";
+  const res = await fetch(`http://127.0.0.1:8000/api/hotels`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
+  });
+  const data = await res.json();
+  container.innerHTML = "";
+  (data.data || []).forEach(hotel => {
+    container.innerHTML += `
+      <div class="hotel-card" id="hotel-${hotel.id}">
+        <img src="${hotel.image ? API.replace('/api','')+'/storage/'+hotel.image : 'https://via.placeholder.com/400x200'}">
+        <h3>${hotel.name}</h3>
+        <p>${hotel.address}</p>
+        <b>$${hotel.price_for_night}</b>
+        <div class="actions">
+          <button onclick="openRooms(${hotel.id})">Rooms</button>
+          <button onclick="editHotel(${hotel.id})">Edit</button>
+          <button onclick="deleteHotel(${hotel.id})">Delete</button>
+        </div>
+      </div>
+    `;
+  });
+}
+// hotel form add
+document.getElementById("add-hotel-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const res = await fetch(`http://127.0.0.1:8000/api/hotels`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+    body: formData
+  });
+  if (res.ok) {
+    e.target.reset();
+    hideForms();
+    loadHotels();
+  }
+});
+// edit hotel
+function editHotel(id) {
+  const card = document.getElementById(`hotel-${id}`);
+  const name = card.querySelector("h3").innerText;
+  const address = card.querySelector("p").innerText;
+  const price = card.querySelector("b").innerText.replace('$','');
+  card.innerHTML = `
+    <input id="h-name-${id}" value="${name}">
+    <input id="h-address-${id}" value="${address}">
+    <input id="h-price-${id}" type="number" value="${price}">
+    <input id="h-image-${id}" type="file">
+    <div class="actions">
+      <button onclick="saveHotel(${id})">Save</button>
+      <button onclick="loadHotels()">Cancel</button>
+    </div>
+  `;
+}
+// save hotel
+async function saveHotel(id){
+  const formData = new FormData();
+  formData.append("_method","PUT");
+  formData.append("name", document.getElementById(`h-name-${id}`).value);
+  formData.append("address", document.getElementById(`h-address-${id}`).value);
+  formData.append("price_for_night", document.getElementById(`h-price-${id}`).value);
+  const img = document.getElementById(`h-image-${id}`);
+  if(img.files.length) formData.append("image", img.files[0]);
+  const res = await fetch(`http://127.0.0.1:8000/api/hotels/${id}`,{
+    method:"POST",
+    headers:{Authorization:`Bearer ${token}`,Accept:"application/json"},
+    body:formData
+  });
+  if(res.ok){
+    alert("Hotel updated ✅");
+    loadHotels();
+  }
+}
+// delete hotel
+async function deleteHotel(id) {
+  if (!confirm("Delete hotel?")) return;
+  await fetch(`http://127.0.0.1:8000/api/hotels/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  document.getElementById(`hotel-${id}`)?.remove();
+}
+
+// open rooms
+async function openRooms(hotelId) {
+  currentHotelId = hotelId;
+  showRooms();
+  const container = document.getElementById("roomsContainer");
+  container.innerHTML = "Loading...";
+  const res = await fetch(`http://127.0.0.1:8000/api/hotels/${hotelId}/rooms`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json"
+    }
+  });
+  const data = await res.json();
+  container.innerHTML = "";
+  (data.data || data).forEach(room => renderRoom(room));
+}
+// room form add
+document.getElementById("add-room-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!currentHotelId) {
+    alert("Please select hotel first");
+    return;
+  }
+  const fd = new FormData(e.target);
+  fd.append("hotel_id", currentHotelId);
+  const res = await fetch(`http://127.0.0.1:8000/api/rooms`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json"
+    },
+    body: fd
+  });
+  const data = await res.json();
+  console.log("ROOM CREATE RESPONSE:", data);
+  if (!res.ok) {
+    alert(JSON.stringify(data, null, 2));
+    return;
+  }
+  e.target.reset();
+  hideForms();
+  openRooms(currentHotelId);
+  displaySuccessMessage("Room added successfully ✅");
+});
+// render room
+function renderRoom(room) {
+  const container = document.getElementById("roomsContainer");
+  const price = parseFloat(room.price_per_night).toFixed(2);
+  container.innerHTML += `
+    <div class="room-card" id="room-${room.id}">
+      <img src="${room.image 
+        ? 'http://127.0.0.1:8000/storage/' + room.image 
+        : 'https://via.placeholder.com/400x200'}">
+      <h3>Room Number: ${room.id}</h3>
+      <p class="price"> Price: ${price} $ / night</p>
+      <p class="guests"> Guests: ${room.number_guests}</p>
+      <p class="description">Description: ${room.description || ''}</p>
+      <div class="actions">
+        <button onclick="editRoom(${room.id})">Edit</button>
+        <button onclick="deleteRoom(${room.id})">Delete</button>
+      </div>
+    </div>
+  `;
+}
+function displaySuccessMessage(message) {
+  const msg = document.createElement("div");
+  msg.className = "success-message";
+  msg.textContent = message;
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 4000);
+}
+function displayErrorMessage(message) {
+  const msg = document.createElement("div");
+  msg.className = "error-message";
+  msg.textContent = message;
+  document.body.appendChild(msg);
+  setTimeout(() => msg.remove(), 4000);
+}
+// edit room
+function editRoom(id) {
+  const card = document.getElementById(`room-${id}`);
+  const price = card.querySelector(".price")
+    .innerText.replace(/[^\d.]/g, "");
+  const guests = card.querySelector(".guests")
+    .innerText.replace(/\D/g, "");
+    const desc = card.querySelector(".description")
+    .innerText.replace("Description:", "").trim();
+  card.innerHTML = `
+    <p>Room Number: ${id}</p>
+    <input id="r-price-${id}" type="number" step="0.01" value="${price}">
+    <input id="r-guests-${id}" type="number" value="${guests}">
+    <textarea id="r-desc-${id}">${desc}</textarea>
+    <input id="r-img-${id}" type="file">
+    <div class="actions">
+      <button onclick="saveRoom(${id})">Save</button>
+      <button onclick="openRooms(${currentHotelId})">Cancel</button>
+    </div>
+  `;
+}
+
+// save room
+async function saveRoom(id) {
+  const fd = new FormData();
+  fd.append("_method", "PUT");
+  fd.append("price_per_night", document.getElementById(`r-price-${id}`).value);
+  fd.append("number_guests", document.getElementById(`r-guests-${id}`).value);
+  fd.append("description", document.getElementById(`r-desc-${id}`).value);
+  const img = document.getElementById(`r-img-${id}`);
+  if (img.files.length) {
+    fd.append("image", img.files[0]);
+  }
+  const res = await fetch(`http://127.0.0.1:8000/api/rooms/${id}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json"
+    },
+    body: fd
+  });
+  const data = await res.json();
+  console.log("ROOM UPDATE RESPONSE:", data);
+  if (!res.ok) {
+    displayErrorMessage("Failed to update room ");
+    return;
+  }
+  displaySuccessMessage("Room updated successfully ✅");
+  openRooms(currentHotelId);
+}
+// delete room
+async function deleteRoom(id) {
+  if (!confirm("Delete room?")) return;
+  await fetch(`http://127.0.0.1:8000/api/rooms/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` }
+  });
+  document.getElementById(`room-${id}`)?.remove();
+}
+// load reviews
+async function loadReviews(){
+  const tbody = document.getElementById("reviewsTableBody");
+  tbody.innerHTML = "";
+
+  const res = await fetch(`http://127.0.0.1:8000/api/reviews`,{
+    headers:{ Authorization:`Bearer ${token}`, Accept:"application/json" }
+  });
+  const data = await res.json();
+  (data.data || []).forEach(r=>{
+    tbody.innerHTML += `
+      <tr>
+        <td>${r.user?.name}</td>
+        <td>${r.hotel?.name}</td>
+        <td>${r.rating}⭐</td>
+        <td>${r.comment}</td>
+        <td>${new Date(r.created_at).toLocaleDateString()}</td>
+      </tr>
+    `;
+  });
+}
+// show profile
+function showProfile(){
+  hideAllSections();
+  hideForms();
+  document.getElementById("profile-section").classList.remove("hidden");
+  loadProfile();
+}
+// load profile
+async function loadProfile(){
+  const res = await fetch(`http://127.0.0.1:8000/api/profile`, {
+    headers:{
+      Authorization:`Bearer ${token}`,
+      Accept:"application/json"
+    }
+  });
+  const data = await res.json();
+  document.getElementById("name").value = data.name;
+  document.getElementById("email").value = data.email;
+  document.getElementById("profileImage").src =
+    data.image
+      ? API.replace('/api','') + '/storage/' + data.image
+      : 'https://via.placeholder.com/150';
+
+  const navImg = document.getElementById("navProfileImg");
+  if(navImg){
+    navImg.src = data.image
+      ? API.replace('/api','') + '/storage/' + data.image
+      : 'https://via.placeholder.com/40';
+  }
+}
+// profile form
+document.getElementById('profileForm').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const formData = new FormData();
+  formData.append("name", document.getElementById('name').value);
+  formData.append("email", document.getElementById('email').value);
+  const password = document.getElementById('password').value;
+  if (password) formData.append("password", password);
+  const imgInput = document.getElementById('image');
+  if (imgInput.files.length) {
+    formData.append("image", imgInput.files[0]);
+  }
+  try {
+    const res = await fetch("http://127.0.0.1:8000/api/profile/update", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json"
+      },
+      body: formData
+    });
+
+    if (res.ok) {
+      alert("Profile updated ✅");
+      loadProfile();
+      return;
+    }
+    let errorMsg = "Failed to update profile";
+    const contentType = res.headers.get("content-type");
+    if (contentType && contentType.includes("application/json")) {
+      const data = await res.json();
+      errorMsg = data.message || errorMsg;
+    }
+    alert(errorMsg);
+  } catch (err) {
+    console.error(err);
+  }
+});
+// load bookings
+async function loadBookings() {
+  const tbody = document.getElementById("bookingsTableBody");
+  tbody.innerHTML = "";
+  const res = await fetch(`http://127.0.0.1:8000/api/bookings`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" }
+  });
+  const data = await res.json();
+  (data.data || []).forEach(b => {
+   tbody.innerHTML += `
+  <tr id="booking-${b.id}">
+    <td>${b.user_id}</td>
+    <td>${b.room_id}</td>
+    <td>${b.guests}</td>
+    <td>${b.nights}</td>
+    <td>$${b.total_price}</td>
+    <td>${b.email}</td>
+    <td>${b.card_number}</td>
+    <td>${b.expiry}</td>
+    <td>${b.cvv}</td>
+  <td id="status-${b.id}">
+  <span class="booking-status status-${b.status}">
+    ${b.status}
+  </span>
+</td>
+    <td>${new Date(b.created_at).toLocaleDateString()}</td>
+    <td id="actions-${b.id}">
+      ${b.status === 'pending' ? ` 
+        <button class="approve-btn" onclick="approveBooking(${b.id})">Approve</button>
+        <button class="reject-btn" onclick="rejectBooking(${b.id})">Reject</button>
+      ` : ''}
+    </td>
+  </tr>
+`;
+  });
+}
+// approve booking
+async function approveBooking(id) {
+  const res = await fetch(`http://127.0.0.1:8000/api/bookings/${id}/approve`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json"
+    }
+  });
+  if (res.ok) {
+    document.getElementById(`status-${id}`).innerHTML = `
+      <span class="booking-status status-approved">
+        approved
+      </span>
+    `;
+    document.getElementById(`actions-${id}`).innerHTML = "";
+  }
+}
+// reject booking
+async function rejectBooking(id) {
+  const res = await fetch(`http://127.0.0.1:8000/api/bookings/${id}/reject`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/json"
+    }
+  });
+  if (res.ok) {
+    document.getElementById(`status-${id}`).innerHTML = `
+      <span class="booking-status status-rejected">
+        rejected
+      </span>
+    `;
+    document.getElementById(`actions-${id}`).innerHTML = "";
+  }
+}
+// logout
+function logout(){
+  localStorage.removeItem("token");
+  localStorage.removeItem("role");
+  location.href="./login.html";
+}
+loadHotels();
+</script>
+</body>
+</html>
